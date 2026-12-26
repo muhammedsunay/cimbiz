@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="color-scheme" content="light dark">
+  <title>Cımbız</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  </svg>
+
+  <div id="app">
+    <aside>
+      <div class="top">
+        <h1>Cımbız</h1>
+        <span class="tools">
+        <button id="settingsBtn" class="icon" aria-label="Ayarlar" aria-pressed="false" title="Ayarlar"><svg><use href="#i-gear"/></svg></button>
+        <button id="themeBtn" class="icon" aria-label="Açık/koyu temayı değiştir" title="Açık/koyu tema"><svg><use href="#i-theme"/></svg></button>
+        </span>
+      </div>
+
+      <div class="switch" role="group" aria-label="Liste">
+        <button id="tabActive" aria-pressed="true">Öğreniyorum <b id="activeCount">0</b></button>
+        <button id="tabLearned" aria-pressed="false">Öğrendim <b id="learnedCount">0</b></button>
+      </div>
+
+      <input type="search" id="search" placeholder="Kelime ara" aria-label="Kelime ara" autocomplete="off">
+      <ul id="list"></ul>
+
+      <div class="foot">
+        <button id="studyBtn" class="btn main">Tekrar et</button>
+        <button id="exportBtn" class="btn"><svg><use href="#i-down"/></svg>İndir</button>
+        <button id="learnAllBtn" class="btn">Hepsini öğrendim</button>
+      </div>
+    </aside>
+
+    <main id="detail"></main>
+    <section id="settings" hidden aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Ayarlar</h2>
+      <dl id="stats"></dl>
+      <h3>Video</h3>
+      <label><span>Fareyle durdur<small>İmleç altyazının üzerine gelince video durur</small></span><input type="checkbox" role="switch" id="setHoverPause"></label>
+      <label><span>Çift altyazı<small>Çeviriyi videonun üzerinde gösterir. Videoda D tuşuyla da açılıp kapanır</small></span><input type="checkbox" role="switch" id="setDualSubs"></label>
+      <label><span>Çeviri dili<small>Altyazılar ve kelime anlamları bu dilde gösterilir</small></span><select id="setTargetLang"></select></label>
+      <h3>Öğrenilen kelimeler</h3>
+      <label><span>Sarı kalma süresi (gün)<small>Süre dolunca kelime arşive taşınır, silinmez</small></span><input type="number" id="setLearnedDays" min="1" max="60"></label>
+      <h3>Yedek</h3>
+      <div class="line"><span>Yedeği indir<small>Tüm kelimeler, cümleler, notlar ve ayarlar</small></span><button id="backupBtn" class="btn">İndir</button></div>
+      <div class="line"><span>Yedekten geri yükle<small>Şu anki verilerin yerine yedektekiler gelir</small></span><button id="restoreBtn" class="btn">Dosya seç</button></div>
+      <h3>Gizlilik</h3>
+      <div class="line"><span>Çeviri onayı<small>Altyazı cümlesi Google Çeviri'ye, tıkladığın kelime sözlük servisine de gönderilir. Onayı kaldırırsan eklenti durur, kelimelerin silinmez</small></span><button id="revokeBtn" class="btn">Onayı kaldır</button></div>
+      <input type="file" id="restoreInput" accept=".json,application/json" hidden>
+    </section>
+  </div>
+
+  <section id="study" hidden aria-label="Kart çalışması">
+    <div class="bar">
+      <button id="studyExit" class="btn">Listeye dön</button>
+      <p id="studyStatus" aria-live="polite"></p>
+      <button id="shuffleBtn" class="btn">Karıştır</button>
+    </div>
+    <div class="track"><i id="studyProgress"></i></div>
+    <div id="cardWrap"></div>
+    <div class="answers" id="answers">
+      <button id="againBtn" class="btn">Bilemedim <kbd>←</kbd></button>
+      <button id="flipBtn" class="btn">Çevir <kbd>Boşluk</kbd></button>
+      <button id="knowBtn" class="btn main">Bildim <kbd>→</kbd></button>
+    </div>
+  </section>
+
+  <section id="welcome" hidden aria-labelledby="welcomeTitle">
+    <div>
+      <img src="icons/icon128.png" alt="" width="84" height="84">
+      <h2 id="welcomeTitle">Bilmediğin kelimeyi altyazıdan çek al</h2>
+      <ol>
+        <li><b>Altyazıyı aç.</b> YouTube veya Netflix'te İngilizce altyazılı bir video başlat.</li>
+        <li><b>Kelimeye tıkla.</b> Anlamı ekranda belirir, kelime cümlesiyle birlikte kaydolur.</li>
+        <li><b>Kartlarla tekrar et.</b> Kelimeler unutmaya başladığın günlerde yeniden sorulur.</li>
+      </ol>
+      <div class="consent">
+        <h3>Çeviri için neler gönderiliyor?</h3>
+        <ul>
+          <li>İzlediğin videonun <b>altyazı cümleleri</b> ve tıkladığın <b>kelimeler</b>, çevrilmek üzere Google Çeviri'ye gönderilir.</li>
+          <li>Tıkladığın kelimeler, okunuş ve örnekler için dictionaryapi.dev sözlüğüne de gönderilir.</li>
+          <li>Kelime listen, cümlelerin ve notların yalnızca bu bilgisayarda saklanır. Geliştiriciye hiçbir veri gelmez.</li>
+        </ul>
+      </div>
+      <button id="acceptBtn" class="btn main">Kabul ediyorum, başlayalım</button>
+      <p>Kabul etmezsen bu sekmeyi kapatabilirsin. Eklenti onay verene kadar hiçbir şey okumaz ve göndermez.</p>
+    </div>
+  </section>
+
+  <dialog id="exportDialog" closedby="any" aria-labelledby="exportTitle">
+    <form id="exportForm" method="dialog">
+      <h2 id="exportTitle">Kelimeleri indir</h2>
+      <fieldset>
+        <legend>Dosya</legend>
+        <label><input type="radio" name="format" value="pdf" checked><span><b>PDF</b>Yazdırma penceresinden kaydedilir</span></label>
+        <label><input type="radio" name="format" value="txt"><span><b>TXT</b>Düz metin dosyası</span></label>
+        <label><input type="radio" name="format" value="csv"><span><b>Anki (CSV)</b>Anki'ye kart olarak aktarılır</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>İçerik</legend>
+        <label><input type="radio" name="scope" value="simple" checked><span><b>Yalnızca kelimeler</b>Sade liste</span></label>
+        <label><input type="radio" name="scope" value="detailed"><span><b>Tüm ayrıntılar</b>Anlam, cümle, örnekler ve notların</span></label>
+      </fieldset>
+      <p id="exportStatus" role="status"></p>
+      <div class="row">
+        <button type="button" id="exportCancel" class="btn">Vazgeç</button>
+        <button type="submit" id="exportStart" class="btn main">İndir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
+  <div id="print"></div>
+  <script src="common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Cımbız: Altyazıdan İngilizce Kelime Öğren",
+  "version": "2.2",
+  "description": "YouTube ve Netflix altyazısında bilmediğin kelimeye tıkla. Anlamını gör, cümlesiyle kaydet, kartlarla tekrar et.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://api.dictionaryapi.dev/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Cımbız",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://www.youtube-nocookie.com/*",
+        "https://www.netflix.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "common.js",
+        "content.js"
+      ]
+    }
+  ],
+  "short_name": "Cımbız"
+}

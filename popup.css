@@ -1,0 +1,13 @@
+body { width: 320px; font-size: 15px; }
+header { padding: 20px; background: var(--field); color: var(--on-field); }
+header b { margin-right: 4px; color: var(--saved); font: 700 44px/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+#due { color: var(--on-field-muted); }
+#recent { margin-top: 12px; list-style: none; }
+#recent li { overflow: hidden; padding: 4px 0; font-size: 17px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+#recent .none { color: var(--on-field-muted); font-size: 15px; font-weight: 400; white-space: normal; }
+main { display: grid; gap: 14px; padding: 16px 20px 18px; }
+label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.keys { color: var(--muted); font-size: 13px; }
+kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font: inherit; }
+kbd + kbd { margin-left: 8px; }

@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d1714);
+  --ink: light-dark(#10201b, #e6f0ec);
+  --muted: light-dark(#50635c, #9db3ab);
+  --line: light-dark(#d3dfd9, #283a33);
+  --soft: light-dark(#eef4f1, #15231e);
+  --link: light-dark(#0b6b4f, #7df0b0);
+  --danger: light-dark(#b3261e, #ff9d94);
+
+  /* Altyazı renkleri: her iki temada aynı kalır */
+  --field: light-dark(#0f3d33, #0a2a23);
+  --field-raised: light-dark(#1a5145, #14392f);
+  --field-line: light-dark(#2c6557, #1f4a3e);
+  --on-field: #eefaf4;
+  --on-field-muted: #a9cbbe;
+  --screen: #071210;
+  --saved: #7df0b0;
+  --learned: #ffd84a;
+  --on-bright: #08231b;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 600;
+}
+.btn:hover { background: var(--soft); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.main { background: var(--learned); border-color: var(--learned); color: var(--on-bright); }
+.btn.main:hover { background: #ffe37d; }
+.btn.danger { color: var(--danger); }
+
+[role=switch] { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: var(--muted); cursor: pointer; transition: background .15s; }
+[role=switch]::before { content: ""; display: block; width: 20px; height: 20px; margin: 3px; border-radius: 50%; background: #fff; transition: transform .15s; }
+[role=switch]:checked { background: #0f8a63; }
+[role=switch]:checked::before { transform: translateX(20px); }
+
+.mark { color: var(--saved); font-weight: 700; }
+.mark.learned { color: var(--learned); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
